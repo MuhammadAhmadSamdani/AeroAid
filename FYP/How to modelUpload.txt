@@ -1,0 +1,30 @@
+You can't upload the .pt file directly. The AI Detection system only loads ONNX (.onnx) models, so convert it first. The .md file isn't a model; if it's a model card or readme it's just for reference. If it actually lists your class names, those can go into a labels file (step 3).
+
+1. Convert .pt to .onnx (on any PC with Python):
+pip install ultralytics
+yolo export model=your_model.pt format=onnx imgsz=640 opset=12
+
+
+That creates your_model.onnx next to the .pt.
+
+2. Put the .onnx in the models folder. On your PC that's:
+
+C:\Users\uroob\OneDrive\Documents\Mission Planner\AeroAid\models\
+
+
+Create the folder if it doesn't exist. Settings › AI detection › Models folder opens it for you.
+
+Fire/smoke model: name it fire_smoke.onnx and it loads automatically at startup.
+Any other model (injured person, flood, damaged building…): the app doesn't scan the folder by itself. Open Settings › AI detection › Add model…, select the file, tick it, and click Save settings. It loads straight away and is remembered after that.
+3. Check the class names map to categories. After saving, the model's status shows which categories it covers, such as "Loaded • Injured person, Flood". If a class isn't recognised, create your_model.labels.txt in the same folder with one class per line, in the model's class order:
+
+person_lying=injured_person
+water=flood
+collapsed_house=damaged_building
+
+
+Valid category IDs are fire, smoke, injured_person, flood, damaged_building and other_emergency.
+
+4. Start detecting. Open AI Detection and click Start / stop video. Detection runs automatically on the live feed, and the category's row should switch from "no model" to "Monitoring".
+
+If you tell me where your .pt files are, I can do the conversion and setup for you.

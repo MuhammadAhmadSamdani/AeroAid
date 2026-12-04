@@ -1,0 +1,116 @@
+{
+  "version": 4,
+  "targets": {
+    "netcoreapp3.1": {
+      "GeoidHeightsDotNet/1.0.2": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.0",
+        "compile": {
+          "bin/placeholder/GeoidHeightsDotNet.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/GeoidHeightsDotNet.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "GeoidHeightsDotNet/1.0.2": {
+      "type": "project",
+      "path": "GeoidHeights/GeoidHeights.csproj",
+      "msbuildProject": "GeoidHeights/GeoidHeights.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "netcoreapp3.1": [
+      "GeoidHeightsDotNet >= 1.0.2"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\uroob\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.2",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GeoidHeightsDotNet\\GeoidHeightsDotNetProg.csproj",
+      "projectName": "GeoidHeightsDotNetProg",
+      "projectPath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GeoidHeightsDotNet\\GeoidHeightsDotNetProg.csproj",
+      "packagesPath": "C:\\Users\\uroob\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GeoidHeightsDotNet\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\NuGet.Config",
+        "C:\\Users\\uroob\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "netcoreapp3.1"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "netcoreapp3.1": {
+          "framework": "netcoreapp3.1",
+          "targetAlias": "netcoreapp3.1",
+          "projectReferences": {
+            "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GeoidHeightsDotNet\\GeoidHeights\\GeoidHeights.csproj": {
+              "projectPath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GeoidHeightsDotNet\\GeoidHeights\\GeoidHeights.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "11.0.100"
+    },
+    "frameworks": {
+      "netcoreapp3.1": {
+        "framework": "netcoreapp3.1",
+        "targetAlias": "netcoreapp3.1",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[3.1.10, 3.1.10]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[3.1.32, 3.1.32]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[3.1.0, 3.1.0]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[3.1.0, 3.1.0]"
+          }
+        ],
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

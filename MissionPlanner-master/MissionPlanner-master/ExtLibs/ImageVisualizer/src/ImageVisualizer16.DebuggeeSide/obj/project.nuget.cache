@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "z/F1dlXOGdA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\ImageVisualizer\\src\\ImageVisualizer16.DebuggeeSide\\ImageVisualizer.DebuggeeSide.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\uroob\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\microsoft.visualstudio.debuggervisualizers\\17.6.1032901\\microsoft.visualstudio.debuggervisualizers.17.6.1032901.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\netstandard.library\\2.0.3\\netstandard.library.2.0.3.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\skiasharp\\2.80.2\\skiasharp.2.80.2.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\system.buffers\\4.4.0\\system.buffers.4.4.0.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\system.numerics.vectors\\4.4.0\\system.numerics.vectors.4.4.0.nupkg.sha512",
+    "C:\\Users\\uroob\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\4.5.2\\system.runtime.compilerservices.unsafe.4.5.2.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'SkiaSharp' 2.80.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-j7hp-h8jx-5ppr",
+      "projectPath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\ImageVisualizer\\src\\ImageVisualizer16.DebuggeeSide\\ImageVisualizer.DebuggeeSide.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\ImageVisualizer\\src\\ImageVisualizer16.DebuggeeSide\\ImageVisualizer.DebuggeeSide.csproj",
+      "libraryId": "SkiaSharp",
+      "targetGraphs": [
+        "netstandard2.0"
+      ]
+    }
+  ]
+}

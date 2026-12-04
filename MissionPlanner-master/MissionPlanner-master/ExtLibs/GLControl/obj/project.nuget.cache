@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "mP2Gc480o/E=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\uroob\\Downloads\\AeroAid\\MissionPlanner-master\\MissionPlanner-master\\ExtLibs\\GLControl\\OpenTK.GLControl.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\uroob\\.nuget\\packages\\opentk\\3.2.0\\opentk.3.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}
