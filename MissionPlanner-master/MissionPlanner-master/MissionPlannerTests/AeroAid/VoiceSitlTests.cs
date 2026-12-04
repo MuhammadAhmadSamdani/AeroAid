@@ -61,12 +61,12 @@ namespace MissionPlanner.AeroAid.Tests
             public Task Delay(int ms) => real.Delay(ms);
         }
 
-        private static volatile bool reading;
-        private static Thread reader;
+        internal static volatile bool reading;
+        internal static Thread reader;
 
         private static void Log(string s) => Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.f") + " " + s);
 
-        private static void Connect(string hostPort)
+        internal static void Connect(string hostPort)
         {
             var parts = hostPort.Split(':');
             var port = MainV2.comPort;
@@ -118,7 +118,7 @@ namespace MissionPlanner.AeroAid.Tests
             reader.Start();
         }
 
-        private static bool WaitFor(Func<TelemetrySnapshot, bool> cond, int seconds, string what)
+        internal static bool WaitFor(Func<TelemetrySnapshot, bool> cond, int seconds, string what)
         {
             var until = DateTime.UtcNow.AddSeconds(seconds);
             while (DateTime.UtcNow < until)

@@ -1,0 +1,9 @@
+{
+  "projectId": "aeroaid-6dce2",
+  "apiKey": "AIzaSyC74GSeGVESPzO1Yn8x5dJRdmFgSqbjq9Q",
+  "databaseURL": "https://aeroaid-6dce2-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "stationId": "aeroaid-01",
+  "stationName": "AeroAid Ground Station",
+  "websiteUrl": "https://aeroaid-webite.vercel.app",
+  "email": "station-owner@example.org"
+}

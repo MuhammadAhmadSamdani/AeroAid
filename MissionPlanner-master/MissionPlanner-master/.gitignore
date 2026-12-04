@@ -48,3 +48,15 @@ obj3/
 
 /.claude/settings.local.json
 /CLAUDE.md
+
+# AeroAid cloud integration: local configuration, credentials and test output (never commit)
+aeroaid-cloud.json
+!tools/cloud/aeroaid-cloud.example.json
+aeroaid_cloud.log
+cloud-live-results.json
+*firebase-adminsdk*.json
+serviceAccount*.json
+service-account*.json
+google-services.json
+.env
+.env.*

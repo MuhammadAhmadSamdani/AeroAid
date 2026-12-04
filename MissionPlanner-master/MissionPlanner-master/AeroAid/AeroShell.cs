@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using log4net;
@@ -32,6 +33,7 @@ namespace MissionPlanner.AeroAid
         public const string ScreenShortcuts = "AeroShortcuts";
         public const string ScreenAbout = "AeroAbout";
         public const string ScreenVoice = "AeroVoice";
+        public const string ScreenCloud = "AeroCloud";
 
         private static Sidebar sidebar;
         private static Timer syncTimer;
@@ -107,8 +109,20 @@ namespace MissionPlanner.AeroAid
                 Voice.VoiceCommandEngine.Instance.CommandDetected += u =>
                     AeroDraw.SafeInvoke(mainForm, async () => await Voice.VoiceCommandController.Instance.HandleAsync(u));
 
+                InstallCloud(mainForm);
+
                 mainForm.FormClosing += (s, e) =>
                 {
+                    // mark the station offline in Firebase (bounded wait, never blocks shutdown for long)
+                    try
+                    {
+                        Cloud.CloudConnectionManager.Instance?.Dispose();
+                    }
+                    catch (Exception ex)
+                    {
+                        log.Error("Cloud shutdown failed", ex);
+                    }
+
                     Voice.VoiceCommandEngine.Instance.StopListening();
                     Audio.MicrophoneManager.Instance.TurnOff();
                     Vision.AiDetectionManager.Instance.Stop();
@@ -204,6 +218,63 @@ namespace MissionPlanner.AeroAid
             }
         }
 
+        /// <summary>
+        /// Creates the Firebase cloud link (outbound HTTPS only). It connects automatically when a saved station
+        /// sign-in exists and auto-connect is enabled; it never commands the aircraft on its own.
+        /// </summary>
+        private static void InstallCloud(MainV2 mainForm)
+        {
+            try
+            {
+                Cloud.CloudSettings.ImportConfigFile();
+                var ui = System.Threading.SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
+                var cloudLog = new Cloud.CloudLog(System.IO.Path.Combine(Settings.GetUserDataDirectory(), "aeroaid_cloud.log"));
+                var mgr = new Cloud.CloudConnectionManager(ui, c => c.Simulation
+                    ? (Cloud.IDeliveryVehicle)new Cloud.SimulatedDeliveryVehicle(Cloud.CloudSettings.SimHomeLat, Cloud.CloudSettings.SimHomeLng)
+                    : new Cloud.MavlinkDeliveryVehicle(), null, cloudLog);
+                mgr.PersistSignIn = (email, token) =>
+                {
+                    try
+                    {
+                        Cloud.CloudSettings.Email = email;
+                        Cloud.CloudSettings.RefreshToken = token;
+                        AeroSettings.Save();
+                    }
+                    catch (Exception ex)
+                    {
+                        log.Error("Could not save the cloud sign-in", ex);
+                    }
+                };
+                var lastAwaiting = 0;
+                mgr.Updated += () =>
+                {
+                    var proc = mgr.Processor;
+                    if (proc == null) return;
+                    var awaiting = proc.AwaitingCount;
+                    if (awaiting > lastAwaiting)
+                        System.Media.SystemSounds.Exclamation.Play();
+                    lastAwaiting = awaiting;
+                    var showing = new[] { Cloud.RequestStatus.Validating, Cloud.RequestStatus.AwaitingApproval, Cloud.RequestStatus.Approved,
+                        Cloud.RequestStatus.InProgress, Cloud.RequestStatus.Arrived };
+                    DeliveryMapMarkers.Set(proc.Requests
+                        .Where(r => Array.IndexOf(showing, r.Status) >= 0 && Cloud.Geo.IsValidLatLng(r.Latitude, r.Longitude))
+                        .Select(r => new DeliveryDestination
+                        {
+                            Id = r.Key, Lat = r.Latitude, Lng = r.Longitude, AccuracyM = r.Accuracy, Highlight = r.Key == proc.ActiveId,
+                            Label = "Delivery " + r.ShortId + " · " + Cloud.RequestStatus.Label(r.Status)
+                        }));
+                };
+                Cloud.CloudConnectionManager.Instance = mgr;
+                mgr.UseSavedSignIn(Cloud.CloudSettings.Email, Cloud.CloudSettings.RefreshToken);
+                if (Cloud.CloudSettings.AutoConnect && mgr.HasSignIn)
+                    mgr.Connect(Cloud.CloudConfig.FromSettings());
+            }
+            catch (Exception ex)
+            {
+                log.Error("Cloud connection could not be initialised - the rest of the Ground Station is unaffected", ex);
+            }
+        }
+
         private static Input.ShortcutAction MoveToAction(Flight.MoveDirection d)
         {
             switch (d)
@@ -230,6 +301,7 @@ namespace MissionPlanner.AeroAid
             view.AddScreen(new MainSwitcher.Screen(ScreenCameraControl, typeof(CameraControlView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenAiDetection, typeof(AiDetectionView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenVoice, typeof(VoiceView), true));
+            view.AddScreen(new MainSwitcher.Screen(ScreenCloud, typeof(CloudConnectionView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenSettings, typeof(SettingsView), false));
             view.AddScreen(new MainSwitcher.Screen(ScreenAbout, typeof(AboutView), false));
         }
@@ -246,6 +318,8 @@ namespace MissionPlanner.AeroAid
             bar.AddItem(ScreenTelemetry, "Telemetry", AeroIcons.Telemetry, () => view.ShowScreen(ScreenTelemetry));
             bar.AddItem(ScreenCameraControl, "Camera Control", AeroIcons.CameraControl, () => view.ShowScreen(ScreenCameraControl));
             bar.AddItem(ScreenVoice, "Voice & Microphone", AeroIcons.Mic, () => view.ShowScreen(ScreenVoice));
+            bar.AddItem(ScreenCloud, "Cloud Connection", AeroIcons.Cloud, () => view.ShowScreen(ScreenCloud),
+                () => (Cloud.CloudConnectionManager.Instance?.Processor?.AwaitingCount ?? 0) > 0);
 
             bar.AddSection("Mission Planner tools");
             bar.AddItem("FlightData", "Flight Data (HUD)", AeroIcons.Hud, () => main.AeroNavigate("FlightData"));

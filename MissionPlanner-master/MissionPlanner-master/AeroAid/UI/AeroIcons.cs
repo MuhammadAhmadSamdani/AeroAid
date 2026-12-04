@@ -57,6 +57,11 @@ namespace MissionPlanner.AeroAid.UI
         public const string Snapshot = "";
         public const string Check = "";
         public const string Plug = "";
+        public const string Cloud = "";
+        public const string Copy = "";
+        public const string People = "";
+        public const string Cancel = "";
+        public const string Globe = "";
 
         private static string fontName;
 

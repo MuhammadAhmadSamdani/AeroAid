@@ -3,6 +3,25 @@
 Branch `custom-gcs`, based on Mission Planner 1.3.83 (tag `original-baseline`). There is one commit per phase;
 `git log --oneline original-baseline..custom-gcs` lists them.
 
+## Cloud integration: Firebase link to the AeroAid web app (2026-12-05, branch `feature/firebase-cloud`)
+
+Guide: `CLOUD_INTEGRATION.md` · contract: `CLOUD_PROTOCOL.md` · results: `TEST_REPORT.md`.
+
+| File | Change |
+|---|---|
+| `AeroAid/Cloud/CloudProtocol.cs` (new) | Shared contract: paths, request/mission statuses, push IDs, pairing codes, geo helpers |
+| `AeroAid/Cloud/FirebaseClients.cs` (new) | Firebase Auth REST + RTDB REST client: ETag conditional writes, server timestamps, SSE streaming (synchronous reads on a dedicated thread, silence watchdog) |
+| `AeroAid/Cloud/CloudSettings.cs` (new) | `aeroaid.cloud.*` settings, `aeroaid-cloud.json` import (secrets refused), DPAPI-protected refresh token |
+| `AeroAid/Cloud/CloudConnectionManager.cs` (new) | Outbound-only connection, owner verification, heartbeat, 1 Hz telemetry, request stream, reconnection with back-off, outbox, pairing, revoke/block, diagnostics |
+| `AeroAid/Cloud/DeliveryModel.cs`, `DeliveryRequestProcessor.cs`, `DeliveryVehicles.cs` (new) | Validation, readiness, operating area, approval → upload/verify → separate launch confirmation, mission tracking, restart/offline safety, real (MAVLink) and isolated simulated vehicle |
+| `AeroAid/Cloud/CloudLog.cs` (new) | Diagnostics log `aeroaid_cloud.log`, tokens scrubbed |
+| `AeroAid/Views/CloudConnectionView.cs` (new) | Sidebar page **Cloud Connection** (status tiles, requests with approve/launch/reject/abort, destination map, account, pairing, configuration, diagnostics) |
+| `AeroAid/AeroShell.cs` | Registers the page, sidebar alert badge + sound for new requests, installs/disposes the cloud manager |
+| `AeroAid/Views/VehicleMap.cs`, `AeroAid/UI/AeroIcons.cs` | Delivery destination marker (also on the Flight Data map); new icons |
+| `tools/cloud/Setup-AeroAidCloud.ps1`, `aeroaid-cloud.example.json` (new) | One-time station-owner provisioning via the Firebase CLI admin login (no service-account key) |
+| `MissionPlannerTests/AeroAid/Cloud*Tests.cs` (new) | Protocol, workflow, UI smoke, live Firebase (`AEROAID_LIVE=1`) and SITL (`AEROAID_SITL`) tests |
+| `MissionPlannerTests/AeroAid/VoiceSitlTests.cs` | SITL link helpers made `internal` for reuse |
+
 ## AEROAID logo replaces the ArduPilot logo (2026-11-18)
 
 Details: `AEROAID_BRANDING_REPORT.md`. Single logo source: `Assets/Branding/aeroaid.png`.
