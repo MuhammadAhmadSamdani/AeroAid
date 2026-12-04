@@ -32,6 +32,7 @@ namespace MissionPlanner.AeroAid
         public const string ScreenShortcuts = "AeroShortcuts";
         public const string ScreenAbout = "AeroAbout";
         public const string ScreenVoice = "AeroVoice";
+        public const string ScreenDelivery = "AeroDelivery";
 
         private static Sidebar sidebar;
         private static Timer syncTimer;
@@ -101,6 +102,16 @@ namespace MissionPlanner.AeroAid
 
                 // AI detection runs in the background (waits for video; inactive without a model)
                 Vision.DetectionAlertNotifier.Install(mainForm);
+
+                // Cloud bridge for app delivery requests (off until the operator pairs and enables it)
+                try
+                {
+                    Bridge.CloudBridge.Instance.Install(mainForm);
+                }
+                catch (Exception ex)
+                {
+                    log.Error("Cloud bridge failed to start - the ground station works without it", ex);
+                }
                 Vision.AiDetectionManager.Instance.ApplySettings();
                 // Voice: a detected command only STARTS the validation + confirmation workflow (UI thread).
                 // CommandDetected fires once per final utterance; the controller also de-duplicates by utterance id.
@@ -230,6 +241,7 @@ namespace MissionPlanner.AeroAid
             view.AddScreen(new MainSwitcher.Screen(ScreenCameraControl, typeof(CameraControlView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenAiDetection, typeof(AiDetectionView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenVoice, typeof(VoiceView), true));
+            view.AddScreen(new MainSwitcher.Screen(ScreenDelivery, typeof(DeliveryRequestsView), true));
             view.AddScreen(new MainSwitcher.Screen(ScreenSettings, typeof(SettingsView), false));
             view.AddScreen(new MainSwitcher.Screen(ScreenAbout, typeof(AboutView), false));
         }
@@ -239,6 +251,8 @@ namespace MissionPlanner.AeroAid
             bar.AddSection("Operations");
             bar.AddItem(ScreenDashboard, "Dashboard", AeroIcons.Dashboard, () => view.ShowScreen(ScreenDashboard));
             bar.AddItem(ScreenFlightControl, "Flight Control", AeroIcons.FlightControl, () => view.ShowScreen(ScreenFlightControl));
+            bar.AddItem(ScreenDelivery, "Delivery Requests", AeroIcons.Takeoff, () => view.ShowScreen(ScreenDelivery),
+                () => Bridge.CloudBridge.Instance.Manager.PendingCount > 0);
             bar.AddItem("FlightPlanner", "Mission Planner", AeroIcons.Mission, () => main.AeroNavigate("FlightPlanner"));
             bar.AddItem(ScreenLiveCamera, "Live Camera", AeroIcons.Camera, () => view.ShowScreen(ScreenLiveCamera));
             bar.AddItem(ScreenAiDetection, "AI Detection", AeroIcons.AiDetection, () => view.ShowScreen(ScreenAiDetection),
