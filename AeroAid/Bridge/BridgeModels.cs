@@ -18,9 +18,12 @@ namespace MissionPlanner.AeroAid.Bridge
             set => AeroSettings.SetBool("bridge.enabled", value);
         }
 
+        /// <summary>Production AeroAid backend (Railway). Operators can change it in Delivery Requests > Pair / server.</summary>
+        public const string DefaultServerUrl = "https://athletic-surprise-production-40e85abc.up.railway.app";
+
         public static string ServerUrl
         {
-            get => AeroSettings.GetString("bridge.serverUrl", "http://localhost:8080");
+            get => AeroSettings.GetString("bridge.serverUrl", DefaultServerUrl);
             set => AeroSettings.SetString("bridge.serverUrl", (value ?? "").Trim().TrimEnd('/'));
         }
 

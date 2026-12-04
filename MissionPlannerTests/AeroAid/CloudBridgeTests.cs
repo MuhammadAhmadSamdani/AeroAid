@@ -184,6 +184,9 @@ namespace MissionPlanner.AeroAid.Tests
             Assert.AreEqual("ws://localhost:8080/socket.io/?EIO=4&transport=websocket",
                 SocketIoClient.BuildEndpoint("http://localhost:8080").ToString());
             Assert.ThrowsException<ArgumentException>(() => SocketIoClient.BuildEndpoint("ftp://x"));
+            // the production default is HTTPS, so the bridge always uses TLS (wss) unless an operator changes it
+            StringAssert.StartsWith(BridgeSettings.DefaultServerUrl, "https://");
+            Assert.AreEqual("wss", SocketIoClient.BuildEndpoint(BridgeSettings.DefaultServerUrl).Scheme);
         }
 
         // ------------------------------------------------------------------ operator workflow
