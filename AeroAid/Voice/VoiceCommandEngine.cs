@@ -735,6 +735,15 @@ namespace MissionPlanner.AeroAid.Voice
             return now - negationEndUtc < SplitNegationWindow;
         }
 
+        /// <summary>Restarts the idle-timeout countdown (e.g. after a long confirmation workflow).</summary>
+        public void ResetTimeout()
+        {
+            lock (sync)
+            {
+                lastActivityUtc = DateTime.UtcNow;
+            }
+        }
+
         // ------------------------------------------------------------------ test support
 
         /// <summary>Clears the de-duplication / negation memory (tests).</summary>
